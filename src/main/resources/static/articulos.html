@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artículos - Gestión de Stock</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="encabezado">
+        <h1>Gestión de Stock - Mayorista de Computación</h1>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="rubros.html">Rubros</a>
+            <a href="articulos.html">Artículos</a>
+            <a href="proveedores.html">Proveedores</a>
+            <a href="compras.html">Compras</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="facturas.html">Facturas</a>
+        </nav>
+    </header>
+
+    <!-- Cartel de alertas de stock minimo (lo llena js/api.js con lo que guarda AlertaStockWeb) -->
+    <div id="alertas" class="alertas oculto">
+        <strong>ALERTA DE STOCK MÍNIMO</strong>
+        <ul id="lista-alertas"></ul>
+        <button type="button" class="secundario chico" onclick="cerrarAlertas()">Cerrar</button>
+    </div>
+
+    <!-- Mensajes de exito o de error -->
+    <div id="mensaje" class="mensaje oculto"></div>
+
+    <main>
+        <h2>Artículos</h2>
+
+        <div class="tarjeta">
+            <h3 id="titulo-formulario">Nuevo artículo</h3>
+            <div class="formulario">
+                <label>Código <input id="codigo" maxlength="20"></label>
+                <label>Descripción <input id="descripcion" maxlength="120"></label>
+                <label>Rubro <select id="rubro"></select></label>
+                <label>Proveedor <select id="proveedor"></select></label>
+                <label>Stock inicial <input id="stock-actual" type="number" min="0" value="0"></label>
+                <label>Stock mínimo <input id="stock-minimo" type="number" min="0" value="0"></label>
+                <label>Precio unitario <input id="precio" type="number" min="0" step="0.01"></label>
+            </div>
+            <button type="button" onclick="guardarArticulo()">Guardar</button>
+            <button type="button" class="secundario" onclick="limpiarFormulario()">Cancelar / Limpiar</button>
+            <p id="aviso-stock" class="oculto"><small>El stock actual no se cambia desde acá: usá "Actualizar stock".</small></p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Actualizar stock</h3>
+            <div class="fila-busqueda">
+                <select id="stock-articulo"></select>
+                <select id="stock-tipo">
+                    <option value="ingreso">Ingreso de mercadería (suma)</option>
+                    <option value="egreso">Egreso de mercadería (resta)</option>
+                    <option value="ajuste">Ajuste manual (fija el valor)</option>
+                </select>
+                <input id="stock-cantidad" type="number" min="0" placeholder="Cantidad">
+                <button type="button" onclick="actualizarStock()">Aplicar</button>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Listado</h3>
+            <div class="fila-busqueda">
+                <select id="tipo-busqueda">
+                    <option value="codigo">Por código</option>
+                    <option value="descripcion">Por descripción</option>
+                </select>
+                <input id="texto-busqueda" placeholder="Texto a buscar">
+                <button type="button" onclick="buscarArticulos()">Buscar</button>
+                <button type="button" class="secundario" onclick="listarArticulos()">Ver todos</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th><th>Descripción</th><th>Rubro</th><th>Proveedor</th>
+                        <th class="numero">Stock</th><th class="numero">Mínimo</th><th class="numero">Precio</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-articulos"></tbody>
+            </table>
+            <p><small>Las filas en rojo están en stock mínimo.</small></p>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Reporte: artículos con stock menor o igual al mínimo</h3>
+            <button type="button" onclick="cargarReporte()">Actualizar reporte</button>
+            <table style="margin-top: 10px;">
+                <thead>
+                    <tr>
+                        <th>Código</th><th>Descripción</th><th class="numero">Stock</th><th class="numero">Mínimo</th>
+                        <th class="numero">Faltan</th><th>Proveedor</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-reporte"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/articulos.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Gestión de Stock</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="encabezado">
+        <h1>Gestión de Stock - Mayorista de Computación</h1>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="rubros.html">Rubros</a>
+            <a href="articulos.html">Artículos</a>
+            <a href="proveedores.html">Proveedores</a>
+            <a href="compras.html">Compras</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="facturas.html">Facturas</a>
+        </nav>
+    </header>
+
+    <!-- Cartel de alertas de stock minimo (lo llena js/api.js con lo que guarda AlertaStockWeb) -->
+    <div id="alertas" class="alertas oculto">
+        <strong>ALERTA DE STOCK MÍNIMO</strong>
+        <ul id="lista-alertas"></ul>
+        <button type="button" class="secundario chico" onclick="cerrarAlertas()">Cerrar</button>
+    </div>
+
+    <!-- Mensajes de exito o de error -->
+    <div id="mensaje" class="mensaje oculto"></div>
+
+    <main>
+        <h2>Menú principal</h2>
+
+        <div class="menu-inicio">
+            <a href="rubros.html"><strong>Rubros</strong>Alta, baja, modificación, búsqueda y listado.</a>
+            <a href="articulos.html"><strong>Artículos</strong>ABM, actualización de stock y reporte de stock mínimo.</a>
+            <a href="proveedores.html"><strong>Proveedores</strong>Alta, baja, modificación, búsqueda y listado.</a>
+            <a href="compras.html"><strong>Compras a proveedores</strong>Registro de compras (suma stock) y filtro por fechas.</a>
+            <a href="clientes.html"><strong>Clientes</strong>Alta, baja, modificación, búsqueda y listado.</a>
+            <a href="facturas.html"><strong>Facturación</strong>Emisión, modificación, baja e impresión de facturas.</a>
+        </div>
+
+        <div class="tarjeta" style="margin-top: 20px;">
+            <h3>Resumen</h3>
+            <p id="resumen-stock">Consultando artículos en stock mínimo...</p>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/inicio.js"></script>
+</body>
+</html>

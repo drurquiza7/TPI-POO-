@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Gestión de Stock</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="encabezado">
+        <h1>Gestión de Stock - Mayorista de Computación</h1>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="rubros.html">Rubros</a>
+            <a href="articulos.html">Artículos</a>
+            <a href="proveedores.html">Proveedores</a>
+            <a href="compras.html">Compras</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="facturas.html">Facturas</a>
+        </nav>
+    </header>
+
+    <!-- Cartel de alertas de stock minimo (lo llena js/api.js con lo que guarda AlertaStockWeb) -->
+    <div id="alertas" class="alertas oculto">
+        <strong>ALERTA DE STOCK MÍNIMO</strong>
+        <ul id="lista-alertas"></ul>
+        <button type="button" class="secundario chico" onclick="cerrarAlertas()">Cerrar</button>
+    </div>
+
+    <!-- Mensajes de exito o de error -->
+    <div id="mensaje" class="mensaje oculto"></div>
+
+    <main>
+        <h2>Clientes</h2>
+
+        <div class="tarjeta">
+            <h3 id="titulo-formulario">Nuevo cliente</h3>
+            <div class="formulario">
+                <label>Código <input id="codigo" maxlength="20"></label>
+                <label>Apellido <input id="apellido" maxlength="60"></label>
+                <label>Nombre <input id="nombre" maxlength="60"></label>
+                <label>DNI <input id="dni" maxlength="10"></label>
+                <label>Dirección <input id="direccion" maxlength="120"></label>
+                <label>Teléfono <input id="telefono" maxlength="30"></label>
+                <label>Email <input id="email" maxlength="80"></label>
+            </div>
+            <button type="button" onclick="guardarCliente()">Guardar</button>
+            <button type="button" class="secundario" onclick="limpiarFormulario()">Cancelar / Limpiar</button>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Listado</h3>
+            <div class="fila-busqueda">
+                <select id="tipo-busqueda">
+                    <option value="codigo">Por código</option>
+                    <option value="apellido">Por apellido</option>
+                    <option value="dni">Por DNI</option>
+                </select>
+                <input id="texto-busqueda" placeholder="Texto a buscar">
+                <button type="button" onclick="buscarClientes()">Buscar</button>
+                <button type="button" class="secundario" onclick="listarClientes()">Ver todos</button>
+            </div>
+            <table>
+                <thead>
+                    <tr><th>Código</th><th>Apellido y nombre</th><th>DNI</th><th>Dirección</th><th>Teléfono</th><th>Email</th><th>Acciones</th></tr>
+                </thead>
+                <tbody id="tabla-clientes"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/clientes.js"></script>
+</body>
+</html>

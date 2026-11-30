@@ -1,0 +1,307 @@
+/* ===== Estilos generales de la interfaz web ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    color: #222;
+    background: #f2f4f7;
+}
+
+/* ----- Encabezado y menu ----- */
+
+.encabezado {
+    background: #1f3a5f;
+    color: #fff;
+    padding: 12px 24px;
+}
+
+.encabezado h1 {
+    margin: 0 0 8px 0;
+    font-size: 22px;
+}
+
+.encabezado nav a {
+    color: #dce6f2;
+    text-decoration: none;
+    margin-right: 16px;
+}
+
+.encabezado nav a:hover,
+.encabezado nav a.activo {
+    color: #fff;
+    text-decoration: underline;
+}
+
+main {
+    max-width: 1150px;
+    margin: 20px auto;
+    padding: 0 16px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #1f3a5f;
+}
+
+/* ----- Tarjetas (cada bloque de una pantalla) ----- */
+
+.tarjeta {
+    background: #fff;
+    border: 1px solid #d5dbe3;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+}
+
+.tarjeta h3 {
+    margin-top: 0;
+}
+
+/* ----- Formularios ----- */
+
+.formulario {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px 16px;
+    margin-bottom: 12px;
+}
+
+.formulario label {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    font-weight: bold;
+    color: #444;
+}
+
+input,
+select {
+    margin-top: 4px;
+    padding: 6px 8px;
+    font-size: 14px;
+    border: 1px solid #b8c2cf;
+    border-radius: 4px;
+}
+
+input[readonly] {
+    background: #eceff3;
+}
+
+.fila-busqueda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: flex-end;
+    margin-bottom: 12px;
+}
+
+.fila-busqueda input,
+.fila-busqueda select {
+    margin-top: 0;
+}
+
+/* ----- Botones ----- */
+
+button {
+    padding: 6px 14px;
+    font-size: 14px;
+    border: none;
+    border-radius: 4px;
+    background: #2e6bb5;
+    color: #fff;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #24558f;
+}
+
+button.secundario {
+    background: #6c7a89;
+}
+
+button.peligro {
+    background: #b83232;
+}
+
+button.exito {
+    background: #2f8a46;
+}
+
+button.chico {
+    padding: 3px 8px;
+    font-size: 12px;
+    margin-right: 4px;
+}
+
+/* ----- Tablas ----- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th,
+td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #e1e5ea;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #e8edf3;
+    font-size: 13px;
+}
+
+td.numero,
+th.numero {
+    text-align: right;
+}
+
+tr.en-minimo td {
+    background: #fdecec;
+}
+
+.total {
+    text-align: right;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* ----- Estados de factura ----- */
+
+.estado {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.estado-impresa {
+    background: #2f8a46;
+}
+
+.estado-pendiente {
+    background: #c47f00;
+}
+
+/* ----- Mensajes y alertas ----- */
+
+.oculto {
+    display: none;
+}
+
+.mensaje {
+    max-width: 1150px;
+    margin: 12px auto 0 auto;
+    padding: 10px 16px;
+    border-radius: 4px;
+}
+
+.mensaje-error {
+    background: #fdecec;
+    border: 1px solid #b83232;
+    color: #8a1f1f;
+}
+
+.mensaje-ok {
+    background: #e7f5eb;
+    border: 1px solid #2f8a46;
+    color: #1d5c2e;
+}
+
+/* Cartel de alerta de stock minimo (lo llena el observador web) */
+.alertas {
+    max-width: 1150px;
+    margin: 12px auto 0 auto;
+    padding: 10px 16px;
+    background: #fff4d6;
+    border: 2px solid #c47f00;
+    border-radius: 4px;
+}
+
+.alertas ul {
+    margin: 6px 0;
+}
+
+.menu-inicio {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+.menu-inicio a {
+    display: block;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #d5dbe3;
+    border-left: 6px solid #2e6bb5;
+    border-radius: 6px;
+    color: #1f3a5f;
+    text-decoration: none;
+}
+
+.menu-inicio a:hover {
+    background: #eef4fb;
+}
+
+.menu-inicio strong {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+/* ----- Comprobante de factura ----- */
+
+.comprobante pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13px;
+    background: #fff;
+    padding: 12px;
+    border: 1px dashed #999;
+    overflow-x: auto;
+}
+
+/* ===== Impresion en papel =====
+   Al imprimir se oculta todo menos el comprobante */
+@media print {
+    body {
+        background: #fff;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    .comprobante,
+    .comprobante * {
+        visibility: visible;
+    }
+
+    .comprobante {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        border: none;
+        margin: 0;
+    }
+
+    .comprobante .no-imprimir {
+        display: none;
+    }
+
+    .comprobante pre {
+        border: none;
+        font-size: 11px;
+    }
+}

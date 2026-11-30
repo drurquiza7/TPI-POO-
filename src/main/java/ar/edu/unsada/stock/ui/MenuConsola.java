@@ -9,6 +9,7 @@ import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
@@ -31,9 +32,11 @@ import ar.edu.unsada.stock.service.RubroService;
 /**
  * Interfaz por consola. Solo lee datos y muestra resultados:
  * las reglas de negocio estan en los servicios.
+ * Desde la interfaz web queda apagada: se activa con app.consola=true.
  */
 @Component
 @Order(2)
+@ConditionalOnProperty(name = "app.consola", havingValue = "true")
 public class MenuConsola implements CommandLineRunner {
 
     private final RubroService rubroService;

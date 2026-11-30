@@ -2,6 +2,8 @@ package ar.edu.unsada.stock.model;
 
 import java.math.BigDecimal;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -19,6 +21,8 @@ public class DetalleFactura {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Sin esto el JSON entra en bucle: cabecera -> renglon -> cabecera -> ...
+    @JsonIgnore
     @ManyToOne(optional = false)
     @JoinColumn(name = "factura_id")
     private Factura factura;

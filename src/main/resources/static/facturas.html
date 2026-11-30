@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facturas - Gestión de Stock</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="encabezado">
+        <h1>Gestión de Stock - Mayorista de Computación</h1>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="rubros.html">Rubros</a>
+            <a href="articulos.html">Artículos</a>
+            <a href="proveedores.html">Proveedores</a>
+            <a href="compras.html">Compras</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="facturas.html">Facturas</a>
+        </nav>
+    </header>
+
+    <!-- Cartel de alertas de stock minimo (lo llena js/api.js con lo que guarda AlertaStockWeb) -->
+    <div id="alertas" class="alertas oculto">
+        <strong>ALERTA DE STOCK MÍNIMO</strong>
+        <ul id="lista-alertas"></ul>
+        <button type="button" class="secundario chico" onclick="cerrarAlertas()">Cerrar</button>
+    </div>
+
+    <!-- Mensajes de exito o de error -->
+    <div id="mensaje" class="mensaje oculto"></div>
+
+    <main>
+        <h2>Facturación</h2>
+
+        <div class="tarjeta">
+            <h3 id="titulo-formulario">Nueva factura</h3>
+            <div class="formulario">
+                <label>Código interno <input id="codigo" maxlength="20"></label>
+                <label>Número de factura <input id="numero" maxlength="20" placeholder="0001-00000001"></label>
+                <label>Cliente <select id="cliente"></select></label>
+                <label>Fecha de emisión <input id="fecha" type="date"></label>
+            </div>
+
+            <h4>Agregar artículo</h4>
+            <div class="fila-busqueda">
+                <select id="renglon-articulo"></select>
+                <input id="renglon-cantidad" type="number" min="1" placeholder="Cantidad">
+                <button type="button" onclick="agregarRenglon()">Agregar</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th><th>Descripción</th><th class="numero">Cantidad</th>
+                        <th class="numero">Precio unitario</th><th class="numero">Subtotal</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-renglones"></tbody>
+            </table>
+            <p class="total">Total: <span id="total-factura">$ 0,00</span></p>
+            <p id="aviso-modificacion" class="oculto">
+                <small>Al guardar se devuelve el stock de la factura original, se descuenta el nuevo y los precios
+                se recalculan con el precio actual de cada artículo. La factura vuelve a quedar pendiente de impresión.</small>
+            </p>
+
+            <button type="button" class="exito" id="boton-imprimir" onclick="confirmarFactura(true)">Confirmar e imprimir</button>
+            <button type="button" id="boton-pendiente" onclick="confirmarFactura(false)">Confirmar y guardar pendiente</button>
+            <button type="button" class="secundario" onclick="limpiarFactura()">Cancelar</button>
+        </div>
+
+        <!-- Comprobante: es lo unico que sale en el papel (ver @media print en estilos.css) -->
+        <div id="comprobante" class="tarjeta comprobante oculto">
+            <h3 class="no-imprimir">Comprobante</h3>
+            <pre id="texto-comprobante"></pre>
+            <div class="no-imprimir">
+                <button type="button" onclick="window.print()">Volver a imprimir</button>
+                <button type="button" class="secundario" onclick="cerrarComprobante()">Cerrar</button>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Facturas emitidas</h3>
+            <div class="fila-busqueda">
+                <button type="button" onclick="listarFacturas(false)">Ver todas</button>
+                <button type="button" class="secundario" onclick="listarFacturas(true)">Solo pendientes de impresión</button>
+            </div>
+            <div id="listado-facturas"></div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/facturas.js"></script>
+</body>
+</html>

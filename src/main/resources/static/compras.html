@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compras - Gestión de Stock</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="encabezado">
+        <h1>Gestión de Stock - Mayorista de Computación</h1>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="rubros.html">Rubros</a>
+            <a href="articulos.html">Artículos</a>
+            <a href="proveedores.html">Proveedores</a>
+            <a href="compras.html">Compras</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="facturas.html">Facturas</a>
+        </nav>
+    </header>
+
+    <!-- Cartel de alertas de stock minimo (lo llena js/api.js con lo que guarda AlertaStockWeb) -->
+    <div id="alertas" class="alertas oculto">
+        <strong>ALERTA DE STOCK MÍNIMO</strong>
+        <ul id="lista-alertas"></ul>
+        <button type="button" class="secundario chico" onclick="cerrarAlertas()">Cerrar</button>
+    </div>
+
+    <!-- Mensajes de exito o de error -->
+    <div id="mensaje" class="mensaje oculto"></div>
+
+    <main>
+        <h2>Compras a proveedores</h2>
+
+        <div class="tarjeta">
+            <h3>Registrar compra</h3>
+            <div class="formulario">
+                <label>Código de la compra <input id="codigo" maxlength="20"></label>
+                <label>Proveedor <select id="proveedor"></select></label>
+                <label>Fecha <input id="fecha" type="date"></label>
+            </div>
+
+            <h4>Agregar artículo</h4>
+            <div class="fila-busqueda">
+                <select id="renglon-articulo"></select>
+                <input id="renglon-cantidad" type="number" min="1" placeholder="Cantidad">
+                <input id="renglon-costo" type="number" min="0" step="0.01" placeholder="Costo unitario">
+                <button type="button" onclick="agregarRenglon()">Agregar</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th><th>Descripción</th><th class="numero">Cantidad</th>
+                        <th class="numero">Costo unitario</th><th class="numero">Subtotal</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-renglones"></tbody>
+            </table>
+            <p class="total">Total: <span id="total-compra">$ 0,00</span></p>
+
+            <button type="button" class="exito" onclick="registrarCompra()">Registrar compra</button>
+            <button type="button" class="secundario" onclick="limpiarCompra()">Cancelar / Limpiar</button>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Compras registradas</h3>
+            <div class="fila-busqueda">
+                <label>Desde <input id="fecha-desde" type="date"></label>
+                <label>Hasta <input id="fecha-hasta" type="date"></label>
+                <button type="button" onclick="filtrarPorFechas()">Filtrar por fechas</button>
+                <button type="button" class="secundario" onclick="listarCompras()">Ver todas</button>
+            </div>
+            <div id="listado-compras"></div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/compras.js"></script>
+</body>
+</html>

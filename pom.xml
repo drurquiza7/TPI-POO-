@@ -23,6 +23,12 @@
     </properties>
 
     <dependencies>
+        <!-- Servidor web (Tomcat embebido) + JSON, para la interfaz en el navegador -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
         <!-- JPA + Hibernate -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
